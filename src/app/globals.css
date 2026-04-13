@@ -1,0 +1,1440 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Default Dark Theme - Improved contrast for kanban boards */
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.93 0 0);
+  --card: oklch(0.195 0 0);
+  --card-foreground: oklch(0.93 0 0);
+  --popover: oklch(0.18 0 0);
+  --popover-foreground: oklch(0.93 0 0);
+  --primary: oklch(0.85 0 0);
+  --primary-foreground: oklch(0.18 0 0);
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: oklch(0.93 0 0);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.32 0 0);
+  --accent-foreground: oklch(0.93 0 0);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(0.3 0 0);
+  --input: oklch(0.22 0 0);
+  --ring: oklch(0.5 0 0);
+  --chart-1: oklch(0.65 0.2 250);
+  --chart-2: oklch(0.7 0.17 160);
+  --chart-3: oklch(0.77 0.18 70);
+  --chart-4: oklch(0.63 0.25 305);
+  --chart-5: oklch(0.65 0.24 20);
+  --sidebar: oklch(0.16 0 0);
+  --sidebar-foreground: oklch(0.93 0 0);
+  --sidebar-primary: oklch(0.65 0.2 250);
+  --sidebar-primary-foreground: oklch(0.93 0 0);
+  --sidebar-accent: oklch(0.28 0 0);
+  --sidebar-accent-foreground: oklch(0.93 0 0);
+  --sidebar-border: oklch(0.28 0 0);
+  --sidebar-ring: oklch(0.5 0 0);
+}
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Prevent horizontal scrolling on mobile */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Prevent iOS Safari zoom on input focus (inputs smaller than 16px trigger zoom) */
+  @media screen and (max-width: 767px) {
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+
+    /* Ensure all fixed elements respect viewport bounds */
+    .fixed {
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+    }
+
+    /* Force Radix ScrollArea to respect viewport width on mobile */
+    [data-slot="scroll-area"],
+    [data-slot="scroll-area-viewport"],
+    [data-slot="scroll-area-viewport"] > div {
+      max-width: 100vw !important;
+      width: 100% !important;
+      overflow-x: hidden !important;
+    }
+  }
+}
+
+/* Custom scrollbar styling - minimal and modern */
+.custom-scrollbar,
+.custom-scrollbar * {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.4 0 0 / 0.5) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar,
+.custom-scrollbar *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track,
+.custom-scrollbar *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb,
+.custom-scrollbar *::-webkit-scrollbar-thumb {
+  background-color: oklch(0.4 0 0 / 0.5);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar *::-webkit-scrollbar-thumb:hover {
+  background-color: oklch(0.5 0 0 / 0.7);
+}
+
+/* Light theme scrollbar */
+:root .custom-scrollbar,
+:root .custom-scrollbar * {
+  scrollbar-color: oklch(0.7 0 0 / 0.4) transparent;
+}
+
+:root .custom-scrollbar::-webkit-scrollbar-thumb,
+:root .custom-scrollbar *::-webkit-scrollbar-thumb {
+  background-color: oklch(0.7 0 0 / 0.4);
+}
+
+:root .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+:root .custom-scrollbar *::-webkit-scrollbar-thumb:hover {
+  background-color: oklch(0.6 0 0 / 0.6);
+}
+
+/* Scrollbar corner */
+.custom-scrollbar::-webkit-scrollbar-corner,
+.custom-scrollbar *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Thin scrollbar for kanban columns */
+.kanban-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.5 0 0 / 0.12) transparent;
+}
+
+.kanban-scrollbar::-webkit-scrollbar {
+  width: 2px;
+}
+
+.kanban-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanban-scrollbar::-webkit-scrollbar-thumb {
+  background-color: oklch(0.5 0 0 / 0.12);
+  border-radius: 1px;
+}
+
+.kanban-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: oklch(0.5 0 0 / 0.25);
+}
+
+/* Light theme kanban scrollbar */
+:root .kanban-scrollbar {
+  scrollbar-color: oklch(0.6 0 0 / 0.1) transparent;
+}
+
+:root .kanban-scrollbar::-webkit-scrollbar-thumb {
+  background-color: oklch(0.6 0 0 / 0.1);
+}
+
+:root .kanban-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: oklch(0.5 0 0 / 0.2);
+}
+
+/* Spinning border animation for running tasks */
+@keyframes spin-border {
+  0% {
+    border-color: hsl(var(--primary));
+  }
+
+  25% {
+    border-color: hsl(var(--primary) / 0.3);
+  }
+
+  50% {
+    border-color: hsl(var(--primary) / 0.6);
+  }
+
+  75% {
+    border-color: hsl(var(--primary) / 0.3);
+  }
+
+  100% {
+    border-color: hsl(var(--primary));
+  }
+}
+
+.animate-spin-border {
+  animation: spin-border 2s linear infinite;
+}
+
+/* Warm glow animation for processing spinner */
+@keyframes glow-warm {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px #b9664a) drop-shadow(0 0 4px #b9664a);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 4px #b9664a) drop-shadow(0 0 12px #b9664a) drop-shadow(0 0 16px #b9664a);
+  }
+}
+
+.animate-glow-warm {
+  animation: glow-warm 2s ease-in-out infinite;
+}
+
+/* Inline Edit Diff Styling */
+.cm-line.cm-inline-edit-removed {
+  background-color: #5c2d2d !important;
+  border-left: 3px solid #f85149 !important;
+}
+
+.cm-inline-edit-added-block {
+  margin-left: 0;
+  border-left: 3px solid #3fb950;
+}
+
+.cm-inline-edit-added-line {
+  background-color: rgba(63, 185, 80, 0.35);
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.5;
+  white-space: pre;
+  display: flex;
+  align-items: center;
+  min-height: 1.4em;
+}
+
+.cm-inline-edit-line-number {
+  min-width: 32px;
+  padding-right: 8px;
+  padding-left: 8px;
+  text-align: right;
+  color: #7d8590;
+  font-size: inherit;
+  font-family: inherit;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.cm-inline-edit-prefix {
+  color: #3fb950;
+  font-weight: 600;
+  width: 20px;
+  text-align: center;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.cm-inline-edit-content {
+  flex: 1;
+}
+
+/* Mark decoration for removed lines - full width with red border */
+.cm-line:has(.cm-inline-edit-removed-mark) {
+  background-color: #5c2d2d !important;
+  border-left: 3px solid #f85149 !important;
+  margin-left: 7px !important;
+}
+
+.cm-inline-edit-removed-mark {
+  background-color: transparent !important;
+}
+
+/* Added lines block - align with editor */
+.cm-inline-edit-added-block {
+  border-left: 3px solid #3fb950 !important;
+  margin-left: 7px !important;
+}
+
+.cm-inline-edit-added-line {
+  padding-left: 8px !important;
+  border-left: none !important;
+}
+
+/* Prose styles for markdown rendering */
+.prose {
+  color: oklch(var(--color-foreground));
+  max-width: 65ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  color: oklch(var(--color-foreground));
+}
+
+.prose h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: oklch(var(--color-foreground));
+}
+
+.prose h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: oklch(var(--color-foreground));
+}
+
+.prose h4, .prose h5, .prose h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: oklch(var(--color-foreground));
+}
+
+.prose p {
+  margin-bottom: 1rem;
+}
+
+.prose a {
+  color: oklch(0.653 0.181 252);
+  text-decoration: underline;
+}
+
+.prose a:hover {
+  color: oklch(0.7 0.2 252);
+}
+
+.prose strong {
+  font-weight: 700;
+  color: oklch(var(--color-foreground));
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose code {
+  background-color: oklch(var(--color-muted));
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: oklch(0.72 0.16 295);
+}
+
+.prose pre {
+  background-color: #282c34;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  color: oklch(var(--color-foreground));
+}
+
+.prose ul, .prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.25rem;
+}
+
+.prose ul > li {
+  list-style-type: disc;
+}
+
+.prose ol > li {
+  list-style-type: decimal;
+}
+
+.prose blockquote {
+  border-left: 4px solid oklch(var(--color-primary));
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+  font-style: italic;
+  color: oklch(var(--color-muted-foreground));
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid oklch(var(--color-border));
+  margin: 1.5rem 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.prose th, .prose td {
+  border: 1px solid oklch(var(--color-border));
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.prose th {
+  background-color: oklch(var(--color-muted));
+  font-weight: 600;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+}
+
+/* Dark mode prose adjustments */
+.dark .prose code {
+  background-color: oklch(0.25 0 0);
+  color: oklch(0.78 0.15 250);
+}
+
+.dark .prose pre {
+  background-color: oklch(0.2 0 0);
+}
+
+.dark .prose a {
+  color: oklch(0.7 0.2 250);
+}
+
+/* ============================================
+   Syntax Highlighting - Warm Dark Theme
+   Used for: diff-view, code-block, all code views
+   Dark: warm colors (yellow, orange, pink, white)
+   Light: cool colors (blue, purple, dark green)
+   ============================================ */
+
+/* Base hljs styles for all code views */
+.hljs {
+  color: #e6edf3;
+  background: transparent;
+}
+
+/* Keywords: const, let, var, function, return, if, else, etc. */
+.hljs-keyword {
+  color: #ff7b72;
+  font-weight: 500;
+}
+
+/* Function/method names */
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_ {
+  color: #d2a8ff;
+}
+
+/* Function calls */
+.hljs-title.function_.invoke__ {
+  color: #d2a8ff;
+}
+
+/* Built-in functions: console, Array, Object, etc. */
+.hljs-built_in {
+  color: #ffa657;
+}
+
+/* Strings - warm yellow instead of blue */
+.hljs-string,
+.hljs-template-variable,
+.hljs-template-tag {
+  color: #f0c674;
+}
+
+/* Numbers - warm orange instead of blue */
+.hljs-number {
+  color: #d19a66;
+}
+
+/* Boolean, null, undefined - warm orange */
+.hljs-literal {
+  color: #d19a66;
+}
+
+/* Variables and parameters */
+.hljs-variable,
+.hljs-attr,
+.hljs-params {
+  color: #ffa657;
+}
+
+/* Object properties - warm yellow instead of green */
+.hljs-property {
+  color: #e5c07b;
+}
+
+/* Types (TypeScript) - warm pink/magenta instead of green */
+.hljs-type,
+.hljs-class,
+.hljs-title.class_.inherited__ {
+  color: #e06c75;
+}
+
+/* Operators: =, +, -, =>, etc. */
+.hljs-operator {
+  color: #ff7b72;
+}
+
+/* Punctuation: {}, (), [], etc. */
+.hljs-punctuation {
+  color: #e6edf3;
+}
+
+/* Comments */
+.hljs-comment {
+  color: #8b949e;
+  font-style: italic;
+}
+
+/* Regex - warm yellow */
+.hljs-regexp {
+  color: #e5c07b;
+}
+
+/* Meta/decorators - warm orange */
+.hljs-meta {
+  color: #d19a66;
+}
+
+/* Class names, selector classes, generic types - warm pink */
+.hljs-name,
+.hljs-selector-class,
+.hljs-selector-tag,
+.hljs-selector-id {
+  color: #e06c75;
+}
+
+/* Tags (HTML/JSX) - warm pink */
+.hljs-tag {
+  color: #e06c75;
+}
+
+/* Attributes (HTML) - warm orange */
+.hljs-attribute {
+  color: #d19a66;
+}
+
+/* Symbol */
+.hljs-symbol {
+  color: #ffa657;
+}
+
+/* Section headers - warm orange */
+.hljs-section {
+  color: #d19a66;
+  font-weight: 600;
+}
+
+/* Link/URL - warm yellow */
+.hljs-link {
+  color: #f0c674;
+  text-decoration: underline;
+}
+
+/* Quote */
+.hljs-quote {
+  color: #8b949e;
+  font-style: italic;
+}
+
+/* Bullet points */
+.hljs-bullet {
+  color: #ffa657;
+}
+
+/* Code in markdown - warm yellow */
+.hljs-code {
+  color: #f0c674;
+}
+
+/* Emphasis */
+.hljs-emphasis {
+  font-style: italic;
+}
+
+/* Strong */
+.hljs-strong {
+  font-weight: 700;
+}
+
+/* Formula - warm yellow */
+.hljs-formula {
+  color: #e5c07b;
+}
+
+/* Subst (template substitution) */
+.hljs-subst {
+  color: #e6edf3;
+}
+
+/* Doctag */
+.hljs-doctag {
+  color: #ff7b72;
+}
+
+/* Addition (diff) - warm yellow for dark theme */
+.hljs-addition {
+  color: #f0c674;
+  background-color: rgba(224, 198, 123, 0.15);
+}
+
+/* Deletion (diff) */
+.hljs-deletion {
+  color: #ffa198;
+  background-color: rgba(248, 81, 73, 0.15);
+}
+
+/* ============================================
+   Diff View Specific Styles
+   ============================================ */
+
+/* Diff row backgrounds - very subtle, just hint of color */
+/* Light theme - use teal for additions to avoid conflict with syntax highlighting green */
+:root .diff-row-added,
+.diff-row-added {
+  background-color: rgba(20, 184, 166, 0.12);
+  border-left: 3px solid rgba(20, 184, 166, 0.8);
+}
+
+:root .diff-row-removed,
+.diff-row-removed {
+  background-color: rgba(248, 81, 73, 0.12);
+  border-left: 3px solid rgba(248, 81, 73, 0.8);
+}
+
+/* Dark theme - use teal for additions to avoid conflict with syntax highlighting */
+.dark .diff-row-added,
+.dark.diff-row-added,
+.dark.diff-row-added {
+  background-color: rgba(20, 184, 166, 0.2);
+  border-left: 3px solid #2dd4bf;
+}
+
+.dark .diff-row-removed,
+.dark.diff-row-removed,
+.dark.diff-row-removed {
+  background-color: rgba(218, 54, 51, 0.2);
+  border-left: 3px solid #f85149;
+}
+
+/* Diff added lines - warm colors for dark theme */
+.diff-added {
+  color: #e6edf3;
+}
+
+.diff-added .hljs-keyword {
+  color: #ff7b72;
+}
+
+.diff-added .hljs-title,
+.diff-added .hljs-title.function_,
+.diff-added .hljs-title.class_ {
+  color: #d2a8ff;
+}
+
+.diff-added .hljs-built_in {
+  color: #ffa657;
+}
+
+.diff-added .hljs-string,
+.diff-added .hljs-template-variable {
+  color: #f0c674;
+}
+
+.diff-added .hljs-number,
+.diff-added .hljs-literal {
+  color: #d19a66;
+}
+
+.diff-added .hljs-variable,
+.diff-added .hljs-attr,
+.diff-added .hljs-params {
+  color: #ffa657;
+}
+
+.diff-added .hljs-property,
+.diff-added .hljs-type {
+  color: #e5c07b;
+}
+
+.diff-added .hljs-comment {
+  color: #8b949e;
+}
+
+.diff-added .hljs-operator {
+  color: #ff7b72;
+}
+
+/* Diff removed lines - slightly faded colors */
+.diff-removed {
+  color: #e6edf3;
+  opacity: 0.85;
+}
+
+.diff-removed .hljs-keyword {
+  color: #ff7b72;
+}
+
+.diff-removed .hljs-title,
+.diff-removed .hljs-title.function_,
+.diff-removed .hljs-title.class_ {
+  color: #d2a8ff;
+}
+
+.diff-removed .hljs-built_in {
+  color: #ffa657;
+}
+
+.diff-removed .hljs-string,
+.diff-removed .hljs-template-variable {
+  color: #ffa198;
+}
+
+.diff-removed .hljs-number,
+.diff-removed .hljs-literal {
+  color: #ffa198;
+}
+
+.diff-removed .hljs-variable,
+.diff-removed .hljs-attr,
+.diff-removed .hljs-params {
+  color: #ffa657;
+}
+
+.diff-removed .hljs-property,
+.diff-removed .hljs-type {
+  color: #e5c07b;
+}
+
+.diff-removed .hljs-comment {
+  color: #8b949e;
+}
+
+.diff-removed .hljs-operator {
+  color: #ff7b72;
+}
+
+/* ============================================
+   Light Theme Syntax Highlighting (GitHub Light)
+   Apply to: :root (default), .theme-vscode-light
+   ============================================ */
+
+/* Base text color for light theme */
+:root .hljs,
+:root .diff-added,
+:root .diff-removed,
+.hljs,
+.diff-added,
+.diff-removed {
+  color: #24292f;
+}
+
+/* Keywords: const, let, var, function, return, if, else */
+:root .hljs-keyword,
+:root .diff-added .hljs-keyword,
+:root .diff-removed .hljs-keyword,
+.hljs-keyword {
+  color: #cf222e;
+  font-weight: 500;
+}
+
+/* Function/method names */
+:root .hljs-title,
+:root .hljs-title.function_,
+:root .hljs-title.class_,
+:root .diff-added .hljs-title,
+:root .diff-removed .hljs-title,
+.hljs-title {
+  color: #8250df;
+}
+
+/* Built-in: console, Array, Object */
+:root .hljs-built_in,
+:root .diff-added .hljs-built_in,
+:root .diff-removed .hljs-built_in,
+.hljs-built_in {
+  color: #953800;
+}
+
+/* Strings */
+:root .hljs-string,
+:root .hljs-template-variable,
+:root .diff-added .hljs-string,
+:root .diff-removed .hljs-string,
+.hljs-string {
+  color: #0a3069;
+}
+
+/* Numbers and literals */
+:root .hljs-number,
+:root .hljs-literal,
+:root .diff-added .hljs-number,
+:root .diff-added .hljs-literal,
+:root .diff-removed .hljs-number,
+:root .diff-removed .hljs-literal,
+.hljs-number,
+.hljs-literal {
+  color: #0550ae;
+}
+
+/* Variables and attributes */
+:root .hljs-variable,
+:root .hljs-attr,
+:root .hljs-params,
+:root .diff-added .hljs-variable,
+:root .diff-added .hljs-attr,
+:root .diff-removed .hljs-variable,
+:root .diff-removed .hljs-attr,
+.hljs-variable,
+.hljs-attr {
+  color: #953800;
+}
+
+/* Properties and types */
+:root .hljs-property,
+:root .hljs-type,
+:root .hljs-name,
+:root .hljs-class,
+:root .hljs-title.class_.inherited__,
+:root .hljs-selector-class,
+:root .hljs-selector-tag,
+:root .hljs-selector-id,
+:root .diff-added .hljs-property,
+:root .diff-added .hljs-type,
+:root .diff-removed .hljs-property,
+:root .diff-removed .hljs-type,
+.hljs-property,
+.hljs-type,
+.hljs-class {
+  color: #116329;
+}
+
+/* Section headers */
+:root .hljs-section,
+:root .diff-added .hljs-section,
+:root .diff-removed .hljs-section,
+.hljs-section {
+  color: #0550ae;
+  font-weight: 600;
+}
+
+/* Link */
+:root .hljs-link,
+:root .diff-added .hljs-link,
+:root .diff-removed .hljs-link,
+.hljs-link {
+  color: #0a3069;
+  text-decoration: underline;
+}
+
+/* Quote */
+:root .hljs-quote,
+:root .diff-added .hljs-quote,
+:root .diff-removed .hljs-quote,
+.hljs-quote {
+  color: #57606a;
+  font-style: italic;
+}
+
+/* Bullet */
+:root .hljs-bullet,
+:root .diff-added .hljs-bullet,
+:root .diff-removed .hljs-bullet,
+.hljs-bullet {
+  color: #953800;
+}
+
+/* Code in markdown */
+:root .hljs-code,
+:root .diff-added .hljs-code,
+:root .diff-removed .hljs-code,
+.hljs-code {
+  color: #0a3069;
+}
+
+/* Formula */
+:root .hljs-formula,
+:root .diff-added .hljs-formula,
+:root .diff-removed .hljs-formula,
+.hljs-formula {
+  color: #116329;
+}
+
+/* Subst (template substitution) */
+:root .hljs-subst,
+:root .diff-added .hljs-subst,
+:root .diff-removed .hljs-subst,
+.hljs-subst {
+  color: #24292f;
+}
+
+/* Doctag */
+:root .hljs-doctag,
+:root .diff-added .hljs-doctag,
+:root .diff-removed .hljs-doctag,
+.hljs-doctag {
+  color: #cf222e;
+}
+
+/* Comments */
+:root .hljs-comment,
+:root .diff-added .hljs-comment,
+:root .diff-removed .hljs-comment,
+.hljs-comment {
+  color: #57606a;
+  font-style: italic;
+}
+
+/* Operators */
+:root .hljs-operator,
+:root .diff-added .hljs-operator,
+:root .diff-removed .hljs-operator,
+.hljs-operator {
+  color: #cf222e;
+}
+
+/* Meta/decorators */
+:root .hljs-meta,
+:root .diff-added .hljs-meta,
+:root .diff-removed .hljs-meta,
+.hljs-meta {
+  color: #0550ae;
+}
+
+/* Regex */
+:root .hljs-regexp,
+:root .diff-added .hljs-regexp,
+:root .diff-removed .hljs-regexp,
+.hljs-regexp {
+  color: #116329;
+}
+
+/* Tags (HTML/JSX) */
+:root .hljs-tag,
+:root .diff-added .hljs-tag,
+:root .diff-removed .hljs-tag,
+.hljs-tag {
+  color: #116329;
+}
+
+/* HTML attributes */
+:root .hljs-attribute,
+:root .diff-added .hljs-attribute,
+:root .diff-removed .hljs-attribute,
+.hljs-attribute {
+  color: #0550ae;
+}
+
+/* Symbol */
+:root .hljs-symbol,
+:root .diff-added .hljs-symbol,
+:root .diff-removed .hljs-symbol,
+.hljs-symbol {
+  color: #953800;
+}
+
+/* Punctuation */
+:root .hljs-punctuation,
+:root .diff-added .hljs-punctuation,
+:root .diff-removed .hljs-punctuation,
+.hljs-punctuation {
+  color: #24292f;
+}
+
+/* ============================================
+   Dark Theme Overrides - Warm Colors
+   Yellow, Orange, Pink, White for better readability
+   ============================================ */
+.dark .hljs,
+.dark .diff-added,
+.dark .diff-removed,
+.dark.hljs,
+.dark.diff-added,
+.dark.diff-removed,
+.dark.hljs,
+.dark.diff-added,
+.dark.diff-removed {
+  color: #e6edf3;
+}
+
+.dark .hljs-keyword,
+.dark .diff-added .hljs-keyword,
+.dark .diff-removed .hljs-keyword,
+.dark.hljs-keyword,
+.dark.diff-added .hljs-keyword,
+.dark.diff-removed .hljs-keyword,
+.dark.hljs-keyword,
+.dark.diff-added .hljs-keyword,
+.dark.diff-removed .hljs-keyword {
+  color: #ff7b72;
+}
+
+.dark .hljs-title,
+.dark .hljs-title.function_,
+.dark .hljs-title.class_,
+.dark .diff-added .hljs-title,
+.dark .diff-removed .hljs-title,
+.dark.hljs-title,
+.dark.hljs-title.function_,
+.dark.hljs-title.class_,
+.dark.diff-added .hljs-title,
+.dark.diff-removed .hljs-title,
+.dark.hljs-title,
+.dark.hljs-title.function_,
+.dark.hljs-title.class_,
+.dark.diff-added .hljs-title,
+.dark.diff-removed .hljs-title {
+  color: #d2a8ff;
+}
+
+.dark .hljs-built_in,
+.dark .diff-added .hljs-built_in,
+.dark .diff-removed .hljs-built_in,
+.dark.hljs-built_in,
+.dark.diff-added .hljs-built_in,
+.dark.diff-removed .hljs-built_in,
+.dark.hljs-built_in,
+.dark.diff-added .hljs-built_in,
+.dark.diff-removed .hljs-built_in {
+  color: #ffa657;
+}
+
+/* Strings - warm yellow */
+.dark .hljs-string,
+.dark .hljs-template-variable,
+.dark .diff-added .hljs-string,
+.dark .diff-removed .hljs-string,
+.dark.hljs-string,
+.dark.hljs-template-variable,
+.dark.diff-added .hljs-string,
+.dark.diff-removed .hljs-string,
+.dark.hljs-string,
+.dark.hljs-template-variable,
+.dark.diff-added .hljs-string,
+.dark.diff-removed .hljs-string {
+  color: #f0c674;
+}
+
+/* Numbers/literals - warm orange */
+.dark .hljs-number,
+.dark .hljs-literal,
+.dark .diff-added .hljs-number,
+.dark .diff-added .hljs-literal,
+.dark .diff-removed .hljs-number,
+.dark .diff-removed .hljs-literal,
+.dark.hljs-number,
+.dark.hljs-literal,
+.dark.diff-added .hljs-number,
+.dark.diff-added .hljs-literal,
+.dark.diff-removed .hljs-number,
+.dark.diff-removed .hljs-literal,
+.dark.hljs-number,
+.dark.hljs-literal,
+.dark.diff-added .hljs-number,
+.dark.diff-added .hljs-literal,
+.dark.diff-removed .hljs-number,
+.dark.diff-removed .hljs-literal {
+  color: #d19a66;
+}
+
+.dark .hljs-variable,
+.dark .hljs-attr,
+.dark .hljs-params,
+.dark .diff-added .hljs-variable,
+.dark .diff-added .hljs-attr,
+.dark .diff-added .hljs-params,
+.dark .diff-removed .hljs-variable,
+.dark .diff-removed .hljs-attr,
+.dark .diff-removed .hljs-params,
+.dark.hljs-variable,
+.dark.hljs-attr,
+.dark.hljs-params,
+.dark.diff-added .hljs-variable,
+.dark.diff-added .hljs-attr,
+.dark.diff-added .hljs-params,
+.dark.diff-removed .hljs-variable,
+.dark.diff-removed .hljs-attr,
+.dark.diff-removed .hljs-params,
+.dark.hljs-variable,
+.dark.hljs-attr,
+.dark.hljs-params,
+.dark.diff-added .hljs-variable,
+.dark.diff-added .hljs-attr,
+.dark.diff-added .hljs-params,
+.dark.diff-removed .hljs-variable,
+.dark.diff-removed .hljs-attr,
+.dark.diff-removed .hljs-params {
+  color: #ffa657;
+}
+
+/* Properties - warm yellow */
+.dark .hljs-property,
+.dark .diff-added .hljs-property,
+.dark .diff-removed .hljs-property,
+.dark.hljs-property,
+.dark.diff-added .hljs-property,
+.dark.diff-removed .hljs-property,
+.dark.hljs-property,
+.dark.diff-added .hljs-property,
+.dark.diff-removed .hljs-property {
+  color: #e5c07b;
+}
+
+/* Types/class names - warm pink/red */
+.dark .hljs-type,
+.dark .hljs-name,
+.dark .hljs-class,
+.dark .hljs-title.class_.inherited__,
+.dark .hljs-selector-class,
+.dark .hljs-selector-tag,
+.dark .hljs-selector-id,
+.dark .diff-added .hljs-type,
+.dark .diff-added .hljs-name,
+.dark .diff-added .hljs-class,
+.dark .diff-removed .hljs-type,
+.dark .diff-removed .hljs-name,
+.dark .diff-removed .hljs-class,
+.dark.hljs-type,
+.dark.hljs-name,
+.dark.hljs-class,
+.dark.hljs-selector-class,
+.dark.hljs-selector-tag,
+.dark.hljs-selector-id,
+.dark.diff-added .hljs-type,
+.dark.diff-added .hljs-name,
+.dark.diff-added .hljs-class,
+.dark.diff-removed .hljs-type,
+.dark.diff-removed .hljs-name,
+.dark.diff-removed .hljs-class,
+.dark.hljs-type,
+.dark.hljs-name,
+.dark.hljs-class,
+.dark.hljs-selector-class,
+.dark.hljs-selector-tag,
+.dark.hljs-selector-id,
+.dark.diff-added .hljs-type,
+.dark.diff-added .hljs-name,
+.dark.diff-added .hljs-class,
+.dark.diff-removed .hljs-type,
+.dark.diff-removed .hljs-name,
+.dark.diff-removed .hljs-class {
+  color: #e06c75;
+}
+
+/* Section - warm orange */
+.dark .hljs-section,
+.dark .diff-added .hljs-section,
+.dark .diff-removed .hljs-section,
+.dark.hljs-section,
+.dark.diff-added .hljs-section,
+.dark.diff-removed .hljs-section,
+.dark.hljs-section,
+.dark.diff-added .hljs-section,
+.dark.diff-removed .hljs-section {
+  color: #d19a66;
+  font-weight: 600;
+}
+
+/* Link - warm yellow */
+.dark .hljs-link,
+.dark .diff-added .hljs-link,
+.dark .diff-removed .hljs-link,
+.dark.hljs-link,
+.dark.diff-added .hljs-link,
+.dark.diff-removed .hljs-link,
+.dark.hljs-link,
+.dark.diff-added .hljs-link,
+.dark.diff-removed .hljs-link {
+  color: #f0c674;
+  text-decoration: underline;
+}
+
+.dark .hljs-quote,
+.dark .diff-added .hljs-quote,
+.dark .diff-removed .hljs-quote,
+.dark.hljs-quote,
+.dark.diff-added .hljs-quote,
+.dark.diff-removed .hljs-quote,
+.dark.hljs-quote,
+.dark.diff-added .hljs-quote,
+.dark.diff-removed .hljs-quote {
+  color: #8b949e;
+  font-style: italic;
+}
+
+.dark .hljs-bullet,
+.dark .diff-added .hljs-bullet,
+.dark .diff-removed .hljs-bullet,
+.dark.hljs-bullet,
+.dark.diff-added .hljs-bullet,
+.dark.diff-removed .hljs-bullet,
+.dark.hljs-bullet,
+.dark.diff-added .hljs-bullet,
+.dark.diff-removed .hljs-bullet {
+  color: #ffa657;
+}
+
+/* Code in markdown - warm yellow */
+.dark .hljs-code,
+.dark .diff-added .hljs-code,
+.dark .diff-removed .hljs-code,
+.dark.hljs-code,
+.dark.diff-added .hljs-code,
+.dark.diff-removed .hljs-code,
+.dark.hljs-code,
+.dark.diff-added .hljs-code,
+.dark.diff-removed .hljs-code {
+  color: #f0c674;
+}
+
+/* Formula - warm yellow */
+.dark .hljs-formula,
+.dark .diff-added .hljs-formula,
+.dark .diff-removed .hljs-formula,
+.dark.hljs-formula,
+.dark.diff-added .hljs-formula,
+.dark.diff-removed .hljs-formula,
+.dark.hljs-formula,
+.dark.diff-added .hljs-formula,
+.dark.diff-removed .hljs-formula {
+  color: #e5c07b;
+}
+
+.dark .hljs-subst,
+.dark .diff-added .hljs-subst,
+.dark .diff-removed .hljs-subst,
+.dark.hljs-subst,
+.dark.diff-added .hljs-subst,
+.dark.diff-removed .hljs-subst,
+.dark.hljs-subst,
+.dark.diff-added .hljs-subst,
+.dark.diff-removed .hljs-subst {
+  color: #e6edf3;
+}
+
+.dark .hljs-doctag,
+.dark .diff-added .hljs-doctag,
+.dark .diff-removed .hljs-doctag,
+.dark.hljs-doctag,
+.dark.diff-added .hljs-doctag,
+.dark.diff-removed .hljs-doctag,
+.dark.hljs-doctag,
+.dark.diff-added .hljs-doctag,
+.dark.diff-removed .hljs-doctag {
+  color: #ff7b72;
+}
+
+.dark .hljs-comment,
+.dark .diff-added .hljs-comment,
+.dark .diff-removed .hljs-comment,
+.dark.hljs-comment,
+.dark.diff-added .hljs-comment,
+.dark.diff-removed .hljs-comment,
+.dark.hljs-comment,
+.dark.diff-added .hljs-comment,
+.dark.diff-removed .hljs-comment {
+  color: #8b949e;
+}
+
+.dark .hljs-operator,
+.dark .diff-added .hljs-operator,
+.dark .diff-removed .hljs-operator,
+.dark.hljs-operator,
+.dark.diff-added .hljs-operator,
+.dark.diff-removed .hljs-operator,
+.dark.hljs-operator,
+.dark.diff-added .hljs-operator,
+.dark.diff-removed .hljs-operator {
+  color: #ff7b72;
+}
+
+/* Meta/decorators - warm orange */
+.dark .hljs-meta,
+.dark .diff-added .hljs-meta,
+.dark .diff-removed .hljs-meta,
+.dark.hljs-meta,
+.dark.diff-added .hljs-meta,
+.dark.diff-removed .hljs-meta,
+.dark.hljs-meta,
+.dark.diff-added .hljs-meta,
+.dark.diff-removed .hljs-meta {
+  color: #d19a66;
+}
+
+/* Regexp - warm yellow */
+.dark .hljs-regexp,
+.dark .diff-added .hljs-regexp,
+.dark .diff-removed .hljs-regexp,
+.dark.hljs-regexp,
+.dark.diff-added .hljs-regexp,
+.dark.diff-removed .hljs-regexp,
+.dark.hljs-regexp,
+.dark.diff-added .hljs-regexp,
+.dark.diff-removed .hljs-regexp {
+  color: #e5c07b;
+}
+
+/* Tags - warm pink */
+.dark .hljs-tag,
+.dark .diff-added .hljs-tag,
+.dark .diff-removed .hljs-tag,
+.dark.hljs-tag,
+.dark.diff-added .hljs-tag,
+.dark.diff-removed .hljs-tag,
+.dark.hljs-tag,
+.dark.diff-added .hljs-tag,
+.dark.diff-removed .hljs-tag {
+  color: #e06c75;
+}
+
+/* Attributes - warm orange */
+.dark .hljs-attribute,
+.dark .diff-added .hljs-attribute,
+.dark .diff-removed .hljs-attribute,
+.dark.hljs-attribute,
+.dark.diff-added .hljs-attribute,
+.dark.diff-removed .hljs-attribute,
+.dark.hljs-attribute,
+.dark.diff-added .hljs-attribute,
+.dark.diff-removed .hljs-attribute {
+  color: #d19a66;
+}
+
+.dark .hljs-symbol,
+.dark .diff-added .hljs-symbol,
+.dark .diff-removed .hljs-symbol,
+.dark.hljs-symbol,
+.dark.diff-added .hljs-symbol,
+.dark.diff-removed .hljs-symbol,
+.dark.hljs-symbol,
+.dark.diff-added .hljs-symbol,
+.dark.diff-removed .hljs-symbol {
+  color: #ffa657;
+}
+
+.dark .hljs-punctuation,
+.dark .diff-added .hljs-punctuation,
+.dark .diff-removed .hljs-punctuation,
+.dark.hljs-punctuation,
+.dark.diff-added .hljs-punctuation,
+.dark.diff-removed .hljs-punctuation,
+.dark.hljs-punctuation,
+.dark.diff-added .hljs-punctuation,
+.dark.diff-removed .hljs-punctuation {
+  color: #e6edf3;
+}

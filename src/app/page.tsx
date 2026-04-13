@@ -1,0 +1,266 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import { SocketProvider } from '@/components/providers/socket-provider';
+import { SearchProvider } from '@/components/search/search-provider';
+import { Header } from '@/components/header';
+import { Board } from '@/components/kanban/board';
+import { CreateTaskDialog } from '@/components/kanban/create-task-dialog';
+import { TaskDetailPanel } from '@/components/task/task-detail-panel';
+import { SettingsDialog } from '@/components/settings/settings-dialog';
+import { SetupDialog } from '@/components/settings/setup-dialog';
+import { SidebarPanel, FileTabsPanel, DiffPreviewPanel } from '@/components/sidebar';
+import { RightSidebar } from '@/components/right-sidebar';
+import { ApiKeyProvider, ApiKeyDialog, useApiKeyCheck } from '@/components/auth/api-key-dialog';
+import { PluginList } from '@/components/agent-factory/plugin-list';
+import { useProjectStore } from '@/stores/project-store';
+import { useTaskStore } from '@/stores/task-store';
+import { Task } from '@/types';
+import { useSidebarStore } from '@/stores/sidebar-store';
+import { useAgentFactoryUIStore } from '@/stores/agent-factory-ui-store';
+
+function KanbanApp() {
+  const [createTaskOpen, setCreateTaskOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const [apiKeyRefresh, setApiKeyRefresh] = useState(0);
+
+  const { needsApiKey } = useApiKeyCheck(apiKeyRefresh);
+  const { open: agentFactoryOpen, setOpen: setAgentFactoryOpen } = useAgentFactoryUIStore();
+
+  const { projects, selectedProjectIds, fetchProjects, loading: projectLoading } = useProjectStore();
+  const { selectedTask, fetchTasks, setSelectedTask, setPendingAutoStartTask } = useTaskStore();
+  const toggleSidebar = useSidebarStore((s) => s.toggleSidebar);
+  const isOpen = useSidebarStore((s) => s.isOpen);
+  const setIsOpen = useSidebarStore((s) => s.setIsOpen);
+  const openTabs = useSidebarStore((s) => s.openTabs);
+  const activeTabId = useSidebarStore((s) => s.activeTabId);
+  const closeTab = useSidebarStore((s) => s.closeTab);
+  const hasOpenTabs = openTabs.length > 0;
+  const diffFile = useSidebarStore((s) => s.diffFile);
+  const closeDiff = useSidebarStore((s) => s.closeDiff);
+
+  // Auto-show setup when no projects
+  const autoShowSetup = !projectLoading && projects.length === 0;
+
+  // Rehydrate from localStorage and fetch projects on mount
+  useEffect(() => {
+    useProjectStore.persist.rehydrate();
+    fetchProjects();
+  }, [fetchProjects]);
+
+  // Read project from URL and select it
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectId = urlParams.get('project');
+
+    if (projectId && projects.length > 0) {
+      // Check if project exists
+      const projectExists = projects.some(p => p.id === projectId);
+      if (projectExists) {
+        // Only set if not already selected to avoid loops
+        const currentIds = useProjectStore.getState().selectedProjectIds;
+        if (currentIds.length !== 1 || currentIds[0] !== projectId) {
+          useProjectStore.getState().setSelectedProjectIds([projectId]);
+        }
+      }
+    }
+  }, [projects]);
+
+  // Update URL when project selection changes
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const url = new URL(window.location.href);
+
+    if (selectedProjectIds.length === 1) {
+      url.searchParams.set('project', selectedProjectIds[0]);
+    } else {
+      url.searchParams.delete('project');
+    }
+
+    // Update URL without triggering a navigation
+    window.history.replaceState({}, '', url.toString());
+  }, [selectedProjectIds]);
+
+  // Fetch tasks when selectedProjectIds changes
+  useEffect(() => {
+    if (!projectLoading) {
+      fetchTasks(selectedProjectIds);
+    }
+  }, [selectedProjectIds, projectLoading, fetchTasks]);
+
+  // Handle task created event - select task if startNow is true
+  const handleTaskCreated = (task: Task, startNow: boolean, processedPrompt?: string, fileIds?: string[]) => {
+    if (startNow) {
+      setSelectedTask(task);
+      setPendingAutoStartTask(task.id, processedPrompt, fileIds);
+    }
+  };
+
+  // Handle close tab with unsaved changes warning
+  const handleCloseTab = useCallback((tabId: string) => {
+    const tab = openTabs.find(t => t.id === tabId);
+    if (tab?.isDirty) {
+      const fileName = tab.filePath.split('/').pop() || tab.filePath;
+      if (!confirm(`"${fileName}" has unsaved changes. Close anyway?`)) {
+        return;
+      }
+    }
+    closeTab(tabId);
+  }, [openTabs, closeTab]);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Cmd/Ctrl + N: New task
+      if ((e.metaKey || e.ctrlKey) && e.key === 'n') {
+        e.preventDefault();
+        setCreateTaskOpen(true);
+      }
+      // Cmd/Ctrl + Space: New task
+      if ((e.metaKey || e.ctrlKey) && e.code === 'Space') {
+        e.preventDefault();
+        setCreateTaskOpen(true);
+      }
+      // Note: Cmd+K and Cmd+P are handled by SearchProvider for Quick Open
+      // Cmd/Ctrl + B: Toggle sidebar
+      if ((e.metaKey || e.ctrlKey) && e.key === 'b') {
+        e.preventDefault();
+        toggleSidebar();
+      }
+      // Escape: Close tabs/panels in priority order
+      // Priority: file tab > diff panel > task detail > sidebar
+      // Note: Cmd+W cannot be overridden in browsers, so we use Escape instead
+      if (e.key === 'Escape') {
+        // 1. Close active file tab if any
+        if (activeTabId && openTabs.length > 0) {
+          handleCloseTab(activeTabId);
+          return;
+        }
+
+        // 2. Close diff panel if open
+        if (diffFile) {
+          closeDiff();
+          return;
+        }
+
+        // 3. Close task detail panel if open
+        if (selectedTask) {
+          setSelectedTask(null);
+          return;
+        }
+
+        // 4. Close sidebar if open
+        if (isOpen) {
+          setIsOpen(false);
+          return;
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedTask, toggleSidebar, activeTabId, openTabs, handleCloseTab, diffFile, closeDiff, isOpen, setIsOpen, setSelectedTask]);
+
+  if (projectLoading) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <div className="text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-screen flex-col">
+      <Header
+        onCreateTask={() => setCreateTaskOpen(true)}
+        onOpenSettings={() => setSettingsOpen(true)}
+        onAddProject={() => setSetupOpen(true)}
+      />
+
+      <div className="flex flex-1 overflow-hidden">
+        {/* Sidebar */}
+        <SidebarPanel />
+
+        {/* File tabs panel - in flow */}
+        <FileTabsPanel />
+
+        {/* Diff preview panel - in flow */}
+        <DiffPreviewPanel />
+
+        {/* Main content - Kanban board (fills remaining space) */}
+        <main className="flex-1 overflow-auto min-w-0">
+          {projects.length > 0 ? (
+            <Board onCreateTask={() => setCreateTaskOpen(true)} />
+          ) : (
+            <div className="flex h-full items-center justify-center">
+              <div className="text-center">
+                <p className="text-muted-foreground mb-4">No projects configured</p>
+                <button
+                  onClick={() => setSetupOpen(true)}
+                  className="text-primary underline hover:no-underline"
+                >
+                  Set up a project
+                </button>
+              </div>
+            </div>
+          )}
+        </main>
+
+        {/* Task detail panel - right sidebar */}
+        {selectedTask && <TaskDetailPanel />}
+      </div>
+
+      {/* Dialogs */}
+      <CreateTaskDialog
+        open={createTaskOpen}
+        onOpenChange={setCreateTaskOpen}
+        onTaskCreated={handleTaskCreated}
+      />
+      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
+      <SetupDialog open={setupOpen || autoShowSetup} onOpenChange={setSetupOpen} />
+      <ApiKeyDialog
+        open={needsApiKey}
+        onOpenChange={(open) => {
+          // Allow closing only if not needed
+          if (!open && !needsApiKey) return;
+        }}
+        onSuccess={() => {
+          // Trigger refresh to re-check API key status
+          setApiKeyRefresh(prev => prev + 1);
+          // Refetch projects after API key is set
+          fetchProjects();
+        }}
+      />
+
+      {/* Agent Factory Dialog */}
+      {agentFactoryOpen && (
+        <div className="fixed inset-0 z-50 bg-background">
+          <PluginList />
+        </div>
+      )}
+
+      {/* Right Sidebar - actions panel */}
+      <RightSidebar
+        projectId={selectedProjectIds[0]}
+        onCreateTask={() => setCreateTaskOpen(true)}
+        onOpenSettings={() => setSettingsOpen(true)}
+      />
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <ApiKeyProvider>
+      <SocketProvider>
+        <SearchProvider>
+          <KanbanApp />
+        </SearchProvider>
+      </SocketProvider>
+    </ApiKeyProvider>
+  );
+}
